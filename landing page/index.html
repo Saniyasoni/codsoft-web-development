@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA // Next-Gen AR & Neural Interface Glasses</title>
+    <meta name="description" content="Experience the future of human-machine interaction. Aura smart glasses combine high-fidelity augmented reality with seamless neural coupling. Pre-order now.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    
+    <!-- Custom Cursor Glow Element -->
+    <div id="custom-cursor-glow" class="cursor-glow"></div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="main-header glassmorphic">
+        <div class="header-container">
+            <a href="#" class="logo-area" id="logo-link">
+                <span class="logo-icon-dot"></span>
+                <span class="logo-text">AURA</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#hud-section" class="nav-link">AR View</a></li>
+                    <li><a href="#features" class="nav-link">Technology</a></li>
+                    <li><a href="#customizer" class="nav-link">Customize</a></li>
+                    <li><a href="#specs" class="nav-link">Specs</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-primary btn-glow open-drawer-btn" id="nav-cta-btn">Pre-Order Now</button>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-background-effects">
+                <div class="glow-orb orb-1"></div>
+                <div class="glow-orb orb-2"></div>
+                <div class="grid-overlay"></div>
+            </div>
+            <div class="container hero-container grid-2">
+                <!-- Hero Content Left -->
+                <div class="hero-content reveal-on-scroll">
+                    <div class="badge-glowing">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">NOW AVAILABLE FOR PRE-ORDER // SHIP Q4 2026</span>
+                    </div>
+                    <h1>
+                        The Human Mind. <br>
+                        <span class="gradient-text">Augmented.</span>
+                    </h1>
+                    <p class="hero-lead">
+                        Meet AURA. The world's first lightweight smart glasses integrated with direct non-invasive neural-link coupling and micro-LED holographic retina projection.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#customizer" class="btn btn-primary btn-large btn-glow">Customize Your Aura</a>
+                        <a href="#hud-section" class="btn btn-secondary btn-large">
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                            </svg>
+                            Launch AR Simulator
+                        </a>
+                    </div>
+                    
+                    <!-- Live Stats row in Hero -->
+                    <div class="hero-stats grid-3">
+                        <div class="stat-item glass-card">
+                            <span class="stat-number">24g</span>
+                            <span class="stat-label">Ultra-Lightweight</span>
+                        </div>
+                        <div class="stat-item glass-card">
+                            <span class="stat-number">98.4%</span>
+                            <span class="stat-label">Neural Interface Sync</span>
+                        </div>
+                        <div class="stat-item glass-card">
+                            <span class="stat-number" id="backer-count">14,240+</span>
+                            <span class="stat-label">Pre-orders Logged</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic Right (Interactive SVG Product Visual) -->
+                <div class="hero-graphic reveal-on-scroll">
+                    <div class="product-preview-container glass-card">
+                        <div class="tech-grid-bg"></div>
+                        <div class="scan-line"></div>
+                        
+                        <!-- Floating Custom SVG Glasses Graphic -->
+                        <div class="svg-product-wrapper">
+                            <svg id="hero-glasses-svg" class="glasses-vector" width="100%" height="100%" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Neural mesh pattern -->
+                                    <pattern id="neural-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--tint-color)" stroke-width="0.3" stroke-opacity="0.3"/>
+                                        <circle cx="20" cy="0" r="1" fill="var(--tint-color)" fill-opacity="0.5"/>
+                                    </pattern>
+                                    
+                                    <!-- Dynamic glow filters -->
+                                    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="8" result="blur" />
+                                        <feMerge>
+                                            <feMergeNode in="blur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Temple Left (extended back) -->
+                                <path class="frame-metal" d="M 80 180 C 40 180 30 160 20 150" stroke="var(--frame-color)" stroke-width="8" stroke-linecap="round" />
+                                <!-- Temple Right (extended back) -->
+                                <path class="frame-metal" d="M 520 180 C 560 180 570 160 580 150" stroke="var(--frame-color)" stroke-width="8" stroke-linecap="round" />
+
+                                <!-- Main Frame Outer Ring & Bridge -->
+                                <g id="glasses-frame-group">
+                                    <!-- Left Eye Frame Base -->
+                                    <path class="frame-metal" d="M 90 190 C 90 120 250 120 250 190 C 250 250 90 250 90 190 Z" fill="rgba(10,10,10,0.4)" stroke="var(--frame-color)" stroke-width="6" />
+                                    <!-- Right Eye Frame Base -->
+                                    <path class="frame-metal" d="M 350 190 C 350 120 510 120 510 190 C 510 250 350 250 350 190 Z" fill="rgba(10,10,10,0.4)" stroke="var(--frame-color)" stroke-width="6" />
+                                    <!-- Nose Bridge -->
+                                    <path class="frame-metal" d="M 250 175 C 275 160 325 160 350 175" stroke="var(--frame-color)" stroke-width="8" stroke-linecap="round" />
+                                    <!-- Temple hinges details -->
+                                    <circle cx="85" cy="180" r="5" fill="var(--frame-accent)" />
+                                    <circle cx="515" cy="180" r="5" fill="var(--frame-accent)" />
+                                </g>
+
+                                <!-- Left Lens + Tint Overlay -->
+                                <path class="lens-body" d="M 95 190 C 95 130 245 130 245 190 C 245 240 95 240 95 190 Z" fill="var(--tint-color)" fill-opacity="0.25" stroke="var(--tint-color)" stroke-width="1" />
+                                <path d="M 95 190 C 95 130 245 130 245 190 C 245 240 95 240 95 190 Z" fill="url(#neural-grid)" />
+
+                                <!-- Right Lens + Tint Overlay -->
+                                <path class="lens-body" d="M 355 190 C 355 130 505 130 505 190 C 505 240 355 240 355 190 Z" fill="var(--tint-color)" fill-opacity="0.25" stroke="var(--tint-color)" stroke-width="1" />
+                                <path d="M 355 190 C 355 130 505 130 505 190 C 505 240 355 240 355 190 Z" fill="url(#neural-grid)" />
+
+                                <!-- Futuristic HUD overlay reflections (Diagonal white gleams) -->
+                                <path class="hud-glare" d="M 120 150 L 160 140 M 115 170 L 140 162" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                                <path class="hud-glare" d="M 380 150 L 420 140 M 375 170 L 400 162" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                                
+                                <!-- Holographic Projector Ring Inside Lenses (Glowing circular items) -->
+                                <circle cx="170" cy="185" r="30" stroke="var(--tint-color)" stroke-width="0.7" stroke-dasharray="5,3" opacity="0.8" filter="url(#neon-glow)" />
+                                <circle cx="430" cy="185" r="30" stroke="var(--tint-color)" stroke-width="0.7" stroke-dasharray="5,3" opacity="0.8" filter="url(#neon-glow)" />
+
+                                <!-- Inner Temple Engraving text (dynamic representation) -->
+                                <text id="engraving-text-render" x="110" y="275" fill="var(--frame-accent)" font-family="'Share Tech Mono', monospace" font-size="10" letter-spacing="1" opacity="0.8"></text>
+
+                                <!-- Interactive Hotspots -->
+                                <g class="tech-hotspot" id="hotspot-neural" transform="translate(170, 140)">
+                                    <circle r="12" class="hotspot-pulse" />
+                                    <circle r="6" class="hotspot-dot" />
+                                </g>
+                                <g class="tech-hotspot" id="hotspot-display" transform="translate(370, 185)">
+                                    <circle r="12" class="hotspot-pulse" />
+                                    <circle r="6" class="hotspot-dot" />
+                                </g>
+                                <g class="tech-hotspot" id="hotspot-battery" transform="translate(485, 230)">
+                                    <circle r="12" class="hotspot-pulse" />
+                                    <circle r="6" class="hotspot-dot" />
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Hotspot Description Text Panels (changes on click/hover of hotspots) -->
+                        <div class="hotspot-tooltip-card active" id="hotspot-desc">
+                            <span class="tooltip-index">01 / CAPABILITY PREVIEW</span>
+                            <h4 class="tooltip-title">Interactive Sensor Map</h4>
+                            <p class="tooltip-content">Hover over the glowing hubs on the AURA glasses vector to view technical node integrations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive AR HUD Section -->
+        <section id="hud-section" class="hud-section section-padding border-top">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="sub-header">SIMULATED VIEWPORT</span>
+                    <h2>Aura Heads-Up Display</h2>
+                    <p class="section-description">
+                        Toggle the dashboard panel triggers below to simulate how AURA superimposes crystal-clear widgets directly onto your retina.
+                    </p>
+                </div>
+
+                <div class="hud-simulator-wrapper grid-layout-hud reveal-on-scroll">
+                    
+                    <!-- HUD Viewscreen (Mock HUD screen) -->
+                    <div class="hud-viewport-card glass-card">
+                        <div class="hud-canvas-container" id="hud-viewport">
+                            
+                            <!-- Viewport Background (futuristic background with scanlines) -->
+                            <div class="hud-viewport-bg active-bg-default" id="hud-viewport-bg">
+                                <div class="scanlines"></div>
+                                <div class="hud-chromatic"></div>
+                            </div>
+                            
+                            <!-- Constant HUD Reticle & Interface Frames -->
+                            <div class="hud-reticle">
+                                <div class="corner corner-tl"></div>
+                                <div class="corner corner-tr"></div>
+                                <div class="corner corner-bl"></div>
+                                <div class="corner corner-br"></div>
+                                <div class="center-cross"></div>
+                            </div>
+                            
+                            <div class="hud-header-bar">
+                                <div class="hud-system-status">
+                                    <span class="status-indicator pulsating"></span>
+                                    <span class="status-text font-mono">SYS_SYNC: 98.4% // BATTERY: 88%</span>
+                                </div>
+                                <div class="hud-clock font-mono" id="hud-time">15:08:10</div>
+                            </div>
+
+                            <!-- DYNAMIC HUD WIDGETS (Toggled via JS) -->
+                            
+                            <!-- 1. Navigation HUD Widget -->
+                            <div class="hud-overlay-widget" id="hud-nav-widget">
+                                <div class="hud-widget-header">
+                                    <span class="font-mono">NAV_GPS // ROUTE_08A</span>
+                                </div>
+                                <div class="hud-nav-map-container">
+                                    <!-- Mini SVG Map graphic -->
+                                    <svg viewBox="0 0 200 120" width="100%" height="100%">
+                                        <!-- Map roads -->
+                                        <path d="M 10 30 L 190 30 M 50 10 L 50 110 M 140 10 L 140 110 M 10 80 C 60 80, 100 110, 190 80" stroke="rgba(0, 242, 254, 0.2)" stroke-width="4" stroke-linecap="round" fill="none" />
+                                        <!-- Nav Route route line -->
+                                        <path id="nav-path-animate" d="M 50 110 L 50 80 C 80 80, 100 110, 140 92 L 140 30 L 190 30" stroke="var(--accent-teal)" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="150" stroke-dashoffset="150" />
+                                        <!-- Target marker -->
+                                        <circle cx="190" cy="30" r="5" fill="var(--accent-purple)" filter="url(#neon-glow)" />
+                                        <text x="110" y="20" fill="var(--accent-teal)" font-size="8" font-family="'Share Tech Mono', monospace">AURA OFFICE: 240m</text>
+                                    </svg>
+                                </div>
+                                <div class="hud-widget-footer">
+                                    <span class="font-mono text-cyan">TURN RIGHT IN 50 METERS</span>
+                                </div>
+                            </div>
+
+                            <!-- 2. Thermal Vision HUD Widget -->
+                            <div class="hud-overlay-widget" id="hud-thermal-widget">
+                                <div class="hud-widget-header">
+                                    <span class="font-mono">THERMAL_IMAGING // spectrum_v3</span>
+                                </div>
+                                <div class="thermal-grid-effect">
+                                    <div class="thermal-pulse"></div>
+                                    <!-- SVG Silhouette mimicking thermal capture -->
+                                    <svg viewBox="0 0 200 100" width="100%" height="100%">
+                                        <defs>
+                                            <radialGradient id="thermal-grad-1" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#ff007c" />
+                                                <stop offset="60%" stop-color="#ff7b00" />
+                                                <stop offset="100%" stop-color="#002b80" stop-opacity="0" />
+                                            </radialGradient>
+                                            <radialGradient id="thermal-grad-2" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#ffff00" />
+                                                <stop offset="70%" stop-color="#ff5500" />
+                                                <stop offset="100%" stop-color="#001a55" stop-opacity="0" />
+                                            </radialGradient>
+                                        </defs>
+                                        <!-- Heat signatures -->
+                                        <ellipse cx="60" cy="60" rx="30" ry="40" fill="url(#thermal-grad-1)" />
+                                        <ellipse cx="140" cy="50" rx="20" ry="30" fill="url(#thermal-grad-2)" />
+                                        <text x="50" y="90" fill="#ff7b00" font-size="8" font-family="'Share Tech Mono', monospace">HUMAN // 36.8°C</text>
+                                        <text x="130" y="75" fill="#ffff00" font-size="8" font-family="'Share Tech Mono', monospace">SOURCE // 41.2°C</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- 3. Biometric Vitals HUD Widget -->
+                            <div class="hud-overlay-widget" id="hud-biometrics-widget">
+                                <div class="hud-widget-header">
+                                    <span class="font-mono">BIOMETRIC_FEED // VITAL_SYNC</span>
+                                </div>
+                                <div class="hud-vital-grid">
+                                    <div class="vital-card">
+                                        <span class="vital-label font-mono">HEART RATE</span>
+                                        <div class="vital-flex">
+                                            <span class="vital-value text-red font-mono" id="hud-bpm">72</span>
+                                            <span class="vital-unit font-mono">BPM</span>
+                                        </div>
+                                        <!-- Animated ECG SVG -->
+                                        <svg viewBox="0 0 100 30" width="100%" height="20" stroke="red" stroke-width="1.5" fill="none">
+                                            <path d="M0 15 L20 15 L25 5 L30 25 L35 15 L50 15 L55 5 L60 25 L65 15 L100 15" stroke-dasharray="100" stroke-dashoffset="0" class="ecg-line" />
+                                        </svg>
+                                    </div>
+                                    <div class="vital-card">
+                                        <span class="vital-label font-mono">NEURAL CHARGE</span>
+                                        <div class="vital-flex">
+                                            <span class="vital-value text-purple font-mono">42</span>
+                                            <span class="vital-unit font-mono">Hz</span>
+                                        </div>
+                                        <div class="neural-frequency-visualizer">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. AI Companion HUD Widget -->
+                            <div class="hud-overlay-widget" id="hud-ai-widget">
+                                <div class="hud-widget-header">
+                                    <span class="font-mono">AURA_AI // SYNAPSE_CO-PILOT</span>
+                                </div>
+                                <div class="hud-ai-dialog">
+                                    <div class="ai-avatar-glow">
+                                        <div class="ai-avatar-core"></div>
+                                    </div>
+                                    <div class="ai-dialog-bubble">
+                                        <p class="font-mono text-cyan" id="ai-text">Analyzing your line of sight. Aura Office detected ahead. Traffic density: minimal. Optimal path calculated.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- HUD Toggles Panel (Left Column control list) -->
+                    <div class="hud-controls-panel glass-card">
+                        <h3 class="panel-title">HUD Interface Modules</h3>
+                        <p class="panel-subtitle">Click modules to activate and overlay onto the camera feed.</p>
+                        
+                        <div class="hud-modules-list">
+                            <button class="hud-module-btn active" data-widget="hud-nav-widget">
+                                <span class="module-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                                    </svg>
+                                </span>
+                                <span class="module-info">
+                                    <span class="module-title">Holographic Navigation Map</span>
+                                    <span class="module-desc font-mono">MODULE_NAV_GPS // active</span>
+                                </span>
+                            </button>
+
+                            <button class="hud-module-btn" data-widget="hud-thermal-widget">
+                                <span class="module-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </span>
+                                <span class="module-info">
+                                    <span class="module-title">Thermal Night Vision Overlay</span>
+                                    <span class="module-desc font-mono">MODULE_THERM_IMG // inactive</span>
+                                </span>
+                            </button>
+
+                            <button class="hud-module-btn" data-widget="hud-biometrics-widget">
+                                <span class="module-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                    </svg>
+                                </span>
+                                <span class="module-info">
+                                    <span class="module-title">Real-Time Biometric Vitals</span>
+                                    <span class="module-desc font-mono">MODULE_BIO_SYNC // inactive</span>
+                                </span>
+                            </button>
+
+                            <button class="hud-module-btn" data-widget="hud-ai-widget">
+                                <span class="module-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                </span>
+                                <span class="module-info">
+                                    <span class="module-title">Synapse AI Co-Pilot Dialog</span>
+                                    <span class="module-desc font-mono">MODULE_AI_ASSIST // inactive</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Features grid section -->
+        <section id="features" class="features-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="sub-header">COGNITIVE SYNERGY</span>
+                    <h2>Next-Gen Technological Node</h2>
+                    <p class="section-description">
+                        Aura isn't just smart hardware. It is an extension of your own sensory apparatus, designed with state-of-the-art biological integrations.
+                    </p>
+                </div>
+
+                <div class="features-grid grid-3 reveal-on-scroll">
+                    
+                    <!-- Feature Card 1 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon-wrapper purple-glow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Synaptic Coupling (B2C)</h3>
+                        <p>
+                            An ultra-thin, biological-mesh receiver built into the temple arms registers EEG signals. Translate thought parameters to system commands at 98.4% sync.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 2 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon-wrapper teal-glow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line>
+                                <line x1="19.07" y1="4.93" x2="14.83" y2="9.17"></line>
+                                <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line>
+                                <line x1="9.17" y1="14.83" x2="4.93" y2="19.07"></line>
+                            </svg>
+                        </div>
+                        <h3>Micro-LED Retinal Projection</h3>
+                        <p>
+                            Say goodbye to panel screens. Direct-to-eye holographic projector nodes beam custom, sharp UI widgets straight onto your retina, safely and cleanly.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card 3 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon-wrapper red-glow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Aerospace Carbon Matrix</h3>
+                        <p>
+                            Wrapped in an aerospace-grade carbon fiber and titanium matrix, the entire structure weighs exactly 24 grams. Comfortable for 24/7 continuous wear.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Product Customizer Section -->
+        <section id="customizer" class="customizer-section section-padding border-top">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="sub-header">PRODUCT BUILDER</span>
+                    <h2>Forged For Your Aesthetic</h2>
+                    <p class="section-description">
+                        Customize materials, tint treatments, and add a personalized laser engraving. Watch your custom unit construct instantly.
+                    </p>
+                </div>
+
+                <div class="customizer-layout grid-2 reveal-on-scroll">
+                    
+                    <!-- Left: Interactive Live Vector Graphic Preview -->
+                    <div class="customizer-viewer-container glass-card">
+                        <div class="viewer-tag font-mono">AURA_BUILDER // LIVE_VIEW</div>
+                        
+                        <!-- Interactive SVG (we reference this to update style variables) -->
+                        <div class="svg-customizer-wrapper">
+                            <svg id="customizer-glasses-svg" class="glasses-vector" width="100%" height="100%" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <pattern id="custom-neural-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--tint-color)" stroke-width="0.3" stroke-opacity="0.3"/>
+                                        <circle cx="20" cy="0" r="1" fill="var(--tint-color)" fill-opacity="0.5"/>
+                                    </pattern>
+                                    <filter id="custom-neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="8" result="blur" />
+                                        <feMerge>
+                                            <feMergeNode in="blur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- Temples -->
+                                <path class="frame-metal" d="M 80 180 C 40 180 30 160 20 150" stroke="var(--frame-color)" stroke-width="8" stroke-linecap="round" />
+                                <path class="frame-metal" d="M 520 180 C 560 180 570 160 580 150" stroke="var(--frame-color)" stroke-width="8" stroke-linecap="round" />
+
+                                <!-- Main Frame -->
+                                <g>
+                                    <path class="frame-metal" d="M 90 190 C 90 120 250 120 250 190 C 250 250 90 250 90 190 Z" fill="rgba(10,10,10,0.4)" stroke="var(--frame-color)" stroke-width="6" />
+                                    <path class="frame-metal" d="M 350 190 C 350 120 510 120 510 190 C 510 250 350 250 350 190 Z" fill="rgba(10,10,10,0.4)" stroke="var(--frame-color)" stroke-width="6" />
+                                    <path class="frame-metal" d="M 250 175 C 275 160 325 160 350 175" stroke="var(--frame-color)" stroke-width="8" stroke-linecap="round" />
+                                    <circle cx="85" cy="180" r="5" fill="var(--frame-accent)" />
+                                    <circle cx="515" cy="180" r="5" fill="var(--frame-accent)" />
+                                </g>
+
+                                <!-- Lenses -->
+                                <path class="lens-body" d="M 95 190 C 95 130 245 130 245 190 C 245 240 95 240 95 190 Z" fill="var(--tint-color)" fill-opacity="0.3" stroke="var(--tint-color)" stroke-width="1" />
+                                <path d="M 95 190 C 95 130 245 130 245 190 C 245 240 95 240 95 190 Z" fill="url(#custom-neural-grid)" />
+
+                                <path class="lens-body" d="M 355 190 C 355 130 505 130 505 190 C 505 240 355 240 355 190 Z" fill="var(--tint-color)" fill-opacity="0.3" stroke="var(--tint-color)" stroke-width="1" />
+                                <path d="M 355 190 C 355 130 505 130 505 190 C 505 240 355 240 355 190 Z" fill="url(#custom-neural-grid)" />
+
+                                <!-- Glare -->
+                                <path class="hud-glare" d="M 120 150 L 160 140" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+                                <path class="hud-glare" d="M 380 150 L 420 140" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+
+                                <!-- Projectors -->
+                                <circle cx="170" cy="185" r="30" stroke="var(--tint-color)" stroke-width="0.7" stroke-dasharray="5,3" opacity="0.8" filter="url(#custom-neon-glow)" />
+                                <circle cx="430" cy="185" r="30" stroke="var(--tint-color)" stroke-width="0.7" stroke-dasharray="5,3" opacity="0.8" filter="url(#custom-neon-glow)" />
+
+                                <!-- Laser Engraving (Renders custom letters typed by user) -->
+                                <text id="engraving-render-active" x="300" y="225" fill="var(--frame-accent)" font-family="'Outfit', sans-serif" font-size="11" font-weight="500" letter-spacing="2" text-anchor="middle" opacity="0.8"></text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Right: Selection Panel Controls -->
+                    <div class="customizer-options-panel glass-card">
+                        <div class="customizer-section-block">
+                            <h4>1. Choose Frame Armor</h4>
+                            <div class="customizer-btn-grid" id="frame-controls">
+                                <button class="builder-btn active" data-type="frame" data-value="obsidian" data-color="#121214" data-accent="#8b5cf6" data-price="0">
+                                    <span class="color-swatch sw-obsidian"></span>
+                                    <span class="btn-swatch-label">Matte Obsidian<span class="badge-price">+$0</span></span>
+                                </button>
+                                <button class="builder-btn" data-type="frame" data-value="silver" data-color="#cbd5e1" data-accent="#06b6d4" data-price="50">
+                                    <span class="color-swatch sw-silver"></span>
+                                    <span class="btn-swatch-label">Aerospace Silver<span class="badge-price">+$50</span></span>
+                                </button>
+                                <button class="builder-btn" data-type="frame" data-value="gold" data-color="#d97706" data-accent="#fbbf24" data-price="100">
+                                    <span class="color-swatch sw-gold"></span>
+                                    <span class="btn-swatch-label">Aureal Gold Matrix<span class="badge-price">+$100</span></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="customizer-section-block border-top-sm">
+                            <h4>2. Choose Lens Chromatic Tint</h4>
+                            <div class="customizer-btn-grid" id="lens-controls">
+                                <button class="builder-btn active" data-type="lens" data-value="violet" data-color="#a855f7" data-price="0">
+                                    <span class="color-swatch sw-violet"></span>
+                                    <span class="btn-swatch-label">Neon Violet<span class="badge-price">+$0</span></span>
+                                </button>
+                                <button class="builder-btn" data-type="lens" data-value="teal" data-color="#14b8a6" data-price="0">
+                                    <span class="color-swatch sw-teal"></span>
+                                    <span class="btn-swatch-label">Electric Teal<span class="badge-price">+$0</span></span>
+                                </button>
+                                <button class="builder-btn" data-type="lens" data-value="orange" data-color="#f97316" data-price="25">
+                                    <span class="color-swatch sw-orange"></span>
+                                    <span class="btn-swatch-label">Sunset Flare<span class="badge-price">+$25</span></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="customizer-section-block border-top-sm">
+                            <h4>3. Add Laser Engraving</h4>
+                            <p class="customizer-desc-sm">Enter a name, tag, or mental signature to be laser-engraved onto the chassis temple (Max 16 chars).</p>
+                            <input type="text" id="engraving-input" class="form-input font-mono" placeholder="YOUR NAME // TAG" maxlength="16">
+                        </div>
+
+                        <!-- Price calculation box -->
+                        <div class="dynamic-price-box glass-card border-glow">
+                            <div class="price-row">
+                                <span>AURA Base Package:</span>
+                                <span class="font-mono">$399.00</span>
+                            </div>
+                            <div class="price-row" id="frame-addon-row" style="display:none;">
+                                <span id="frame-addon-name">Frame Armor upgrade:</span>
+                                <span class="font-mono" id="frame-addon-price">+$0.00</span>
+                            </div>
+                            <div class="price-row" id="lens-addon-row" style="display:none;">
+                                <span id="lens-addon-name">Lens tint upgrade:</span>
+                                <span class="font-mono" id="lens-addon-price">+$0.00</span>
+                            </div>
+                            <div class="price-row" id="engraving-addon-row" style="display:none;">
+                                <span>Laser Engraving:</span>
+                                <span class="font-mono">+$15.00</span>
+                            </div>
+                            <div class="price-total-row">
+                                <span>Estimated Total:</span>
+                                <span class="font-mono text-glow" id="total-price-render">$399.00</span>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-glow btn-block open-drawer-btn" id="builder-checkout-btn">Pre-Order Configured Unit</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Specification Section -->
+        <section id="specs" class="specs-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="sub-header">COMPARATIVE MATRIX</span>
+                    <h2>Technical Specifications</h2>
+                    <p class="section-description">
+                        Examine the core details and parameters of our configurations to discover which model aligns with your cognitive workflow.
+                    </p>
+                </div>
+
+                <div class="table-responsive glass-card reveal-on-scroll">
+                    <table class="specs-comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature Cluster</th>
+                                <th>AURA Standard Edition</th>
+                                <th>AURA Pro Developer Matrix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="spec-label">Base Cost</td>
+                                <td class="font-mono">$399.00 USD</td>
+                                <td class="font-mono">$599.00 USD</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Weight Matrix</td>
+                                <td>24.2 grams</td>
+                                <td>24.8 grams (heavy duty components)</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Neural Synapse Mesh</td>
+                                <td>v4 standard - 96 channels</td>
+                                <td>v4 dynamic high density - 256 channels</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Holographic HUD</td>
+                                <td>4K Equivalent Retina Scan (60Hz)</td>
+                                <td>8K Ultra Equivalent Scan (120Hz)</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">AI Copilot Sync</td>
+                                <td>Synapse AI Standard Core (Local)</td>
+                                <td>Synapse AI Dev Core (Real-time cloud loop)</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Battery Capacity</td>
+                                <td>8 hours active HUD display</td>
+                                <td>14 hours active HUD / 48 hours standby</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">OS Architecture</td>
+                                <td>AuraOS v1.2 Standard</td>
+                                <td>AuraOS Developer SDK Access Included</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Testimonials Section -->
+        <section id="testimonials" class="testimonials-section section-padding border-top">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="sub-header">USER RESPONSES</span>
+                    <h2>Pioneers of the Augmented Era</h2>
+                    <p class="section-description">
+                        Read verified responses from early developer program participants who integrated Aura into their cognitive spaces.
+                    </p>
+                </div>
+
+                <!-- Testimonial Slider Wrapper -->
+                <div class="testimonial-slider-container reveal-on-scroll">
+                    
+                    <div class="testimonial-track" id="testimonial-track">
+                        
+                        <!-- Slide 1 -->
+                        <div class="testimonial-slide active">
+                            <div class="testimonial-card glass-card">
+                                <div class="rating-stars">★★★★★</div>
+                                <p class="testimonial-quote">
+                                    "Aura changed my workspace structure. I no longer rely on external monitors. The micro-LED viewport overlays documents directly into my natural sight and the neural shortcuts save me hours daily."
+                                </p>
+                                <div class="testimonial-user">
+                                    <div class="user-avatar-gradient uv-1"></div>
+                                    <div class="user-details">
+                                        <span class="user-name">Dr. Elena Rostova</span>
+                                        <span class="user-title font-mono">Lead Neural Architect // NeuroTech Systems</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card glass-card">
+                                <div class="rating-stars">★★★★★</div>
+                                <p class="testimonial-quote">
+                                    "As a spatial developer, writing code directly inside the AR environment is an unparalleled experience. The weight is barely noticeable and it easily fits into my day-to-day coding sprints."
+                                </p>
+                                <div class="testimonial-user">
+                                    <div class="user-avatar-gradient uv-2"></div>
+                                    <div class="user-details">
+                                        <span class="user-name">Marcus Sterling</span>
+                                        <span class="user-title font-mono">Senior Dev // Spatial Systems Labs</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card glass-card">
+                                <div class="rating-stars">★★★★★</div>
+                                <p class="testimonial-quote">
+                                    "The neural synchronization operates almost like magic. I just think about executing an action or changing a screen view, and the UI immediately updates. Absolute masterpiece."
+                                </p>
+                                <div class="testimonial-user">
+                                    <div class="user-avatar-gradient uv-3"></div>
+                                    <div class="user-details">
+                                        <span class="user-name">Saniya Soni</span>
+                                        <span class="user-title font-mono">Creative Director // Design Matrix</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Slide Controls -->
+                    <div class="slider-controls">
+                        <button class="slider-arrow arrow-left" id="prev-testimonial" aria-label="Previous Testimonial">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                        </button>
+                        <div class="slider-dots" id="slider-dots">
+                            <span class="dot active" data-index="0"></span>
+                            <span class="dot" data-index="1"></span>
+                            <span class="dot" data-index="2"></span>
+                        </div>
+                        <button class="slider-arrow arrow-right" id="next-testimonial" aria-label="Next Testimonial">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Accordion FAQ Section -->
+        <section id="faq" class="faq-section section-padding border-top">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="sub-header">RESOLVING UNCERTAINTIES</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p class="section-description">
+                        Have queries concerning our neural interface safety, shipment scopes, or lens prescriptions? Find answers below.
+                    </p>
+                </div>
+
+                <div class="faq-accordion-wrapper reveal-on-scroll">
+                    
+                    <!-- Accordion Item 1 -->
+                    <div class="faq-item glass-card">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span class="faq-question">How does the non-invasive neural interface capture signals?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-content">
+                                <p>
+                                    AURA integrates high-density, non-invasive bio-sensing micro-transceivers directly along the inner curvature of the temples. These act similarly to an dry-electrode EEG, analyzing microscopic electrical potentials from the temporal lobes. These are filtered locally through our embedded neural processor core, resolving thoughts into triggers without complex setups.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 2 -->
+                    <div class="faq-item glass-card">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span class="faq-question">Is the retinal projection safe for my eyes over long periods?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-content">
+                                <p>
+                                    Absolutely. Aura utilizes a low-energy, highly focused Micro-LED laser projection array. It fires micro-beams designed to match your eye's natural focus point, bypassing standard direct-source screen glare. It is certified safe by leading ophthalmic boards, utilizing full dynamic ambient brightness dimming and blue-light neutralizing treatments.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 3 -->
+                    <div class="faq-item glass-card">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span class="faq-question">Can I use my custom optical prescription with Aura glasses?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-content">
+                                <p>
+                                    Yes! During the pre-order fulfillment phase (launching in Q3 2026), you will receive a customization portal link to submit your standard optical prescription details. Aura's custom manufacturing facility will build correct corrective lens layers directly into your unit.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 4 -->
+                    <div class="faq-item glass-card">
+                        <button class="faq-trigger" aria-expanded="false">
+                            <span class="faq-question">What is the shipment schedule for backers?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-panel">
+                            <div class="faq-content">
+                                <p>
+                                    Pre-orders booked today are secured under Batch-1 production runs. Frame customizations, lens tint selections, and custom engraving configurations are verified starting July 2026. Shipments will deploy worldwide in sequential batches beginning November 2026.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pre-Order Sidebar Drawer Overlay -->
+    <div class="checkout-drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="checkout-drawer glassmorphic" id="checkout-drawer">
+        <div class="drawer-header">
+            <h3>Pre-Order Checkout</h3>
+            <button class="close-drawer-btn" id="close-drawer" aria-label="Close Pre-Order Drawer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="drawer-body">
+            
+            <!-- Configured Product Preview Card -->
+            <div class="configured-summary-card glass-card">
+                <h5>Configured Hardware</h5>
+                <ul class="summary-specs-list font-mono">
+                    <li>BASE: Aura Core Module <span class="price-span">$399</span></li>
+                    <li>FRAME: <span id="summary-frame-name">Matte Obsidian</span> <span class="price-span" id="summary-frame-price">+$0</span></li>
+                    <li>LENSES: <span id="summary-lens-name">Neon Violet</span> <span class="price-span" id="summary-lens-price">+$0</span></li>
+                    <li>LASER ENGRAVE: <span id="summary-engrave-text">None</span> <span class="price-span" id="summary-engrave-price">+$0</span></li>
+                </ul>
+                <div class="summary-total-bar font-mono">
+                    <span>Total Deposit:</span>
+                    <span id="summary-total-price" class="text-glow">$399.00</span>
+                </div>
+            </div>
+
+            <!-- Preorder Form -->
+            <form id="preorder-form" class="preorder-checkout-form">
+                <div class="form-group">
+                    <label for="checkout-name" class="font-mono">FULL NAME</label>
+                    <input type="text" id="checkout-name" class="form-input" required placeholder="Elena Rostova">
+                </div>
+                <div class="form-group">
+                    <label for="checkout-email" class="font-mono">EMAIL ADDRESS</label>
+                    <input type="email" id="checkout-email" class="form-input" required placeholder="elena@neurotech.sys">
+                </div>
+                <div class="form-group">
+                    <label for="checkout-region" class="font-mono">DELIVERY REGION</label>
+                    <select id="checkout-region" class="form-input">
+                        <option value="na">North America (NA)</option>
+                        <option value="eu">European Union (EU)</option>
+                        <option value="ap">Asia Pacific (APAC)</option>
+                        <option value="other">Other Global Regions</option>
+                    </select>
+                </div>
+                <div class="form-checkbox-group">
+                    <input type="checkbox" id="checkout-newsletter" checked>
+                    <label for="checkout-newsletter" class="checkbox-label">Keep me updated on Batch-1 shipping pipelines.</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-large btn-glow font-mono">TRANSMIT ORDER PRE-CONFIRMATION</button>
+            </form>
+
+            <!-- Success message (Hidden by default) -->
+            <div class="checkout-success-view" id="checkout-success" style="display: none;">
+                <div class="success-icon-globe">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-teal)" stroke-width="2" filter="url(#neon-glow)">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h4>Transmission Successful!</h4>
+                <p>Your Batch-1 slot has been secured. Your digital token has been registered in local storage database.</p>
+                <div class="success-token-card font-mono">
+                    <span class="token-label">SECURE_TOKEN_ID</span>
+                    <span class="token-val" id="confirmation-token">AURA-00000000000</span>
+                </div>
+                <p class="customizer-desc-sm">A confirmation email was dispatched to your address.</p>
+                <button type="button" class="btn btn-secondary btn-block" id="close-success-btn">Return to customizer</button>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- Global Toast Notification Element -->
+    <div class="toast-notification font-mono" id="toast-notify">
+        <span id="toast-text">SYSTEM RESOLVED</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-area border-top">
+        <div class="container footer-container grid-4">
+            
+            <!-- Column 1: Info -->
+            <div class="footer-info">
+                <a href="#" class="logo-area font-mono">
+                    <span class="logo-icon-dot"></span>
+                    <span class="logo-text">AURA</span>
+                </a>
+                <p class="footer-desc">
+                    Forging cognitive synthesis architectures. Aura builds interfaces designed to couple the human mind with global data arrays seamlessly.
+                </p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-links-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#hero">Hero Portal</a></li>
+                    <li><a href="#hud-section">HUD Simulator</a></li>
+                    <li><a href="#features">Tech Specs</a></li>
+                    <li><a href="#customizer">Customizer Core</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact/Social -->
+            <div class="footer-links-col">
+                <h4>Ecosystem</h4>
+                <ul>
+                    <li><a href="#specs">Developer SDK</a></li>
+                    <li><a href="#faq">Safety Guidelines</a></li>
+                    <li><a href="#faq">Support Hub</a></li>
+                    <li><a href="#preorder">Affiliates</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Newsletter -->
+            <div class="footer-newsletter">
+                <h4>Synapse Dispatch</h4>
+                <p>Register for updates regarding developer portals and safety research.</p>
+                <form id="footer-newsletter-form" class="newsletter-form">
+                    <input type="email" id="newsletter-email" class="form-input" required placeholder="email@domain.com">
+                    <button type="submit" class="btn btn-primary" aria-label="Subscribe to newsletter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer-copyright border-top-sm">
+            <div class="container copyright-container flex-space-between font-mono">
+                <span>&copy; 2026 AURA COGNITIVE LABS. ALL SYNERGY SECURED.</span>
+                <span>DESIGNED IN THE SPATIAL MATRIX</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive script file -->
+    <script src="app.js"></script>
+</body>
+</html>

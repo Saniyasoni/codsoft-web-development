@@ -1,0 +1,697 @@
+/* ==========================================================================
+   QUANTUMCALC PREMIUM DESIGN SYSTEM & THEMES
+   ========================================================================== */
+
+/* Universal Reset & Initial Setup */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+:root {
+    /* Transitions & Physics */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Layout Dimensions */
+    --border-radius-lg: 24px;
+    --border-radius-md: 16px;
+    --border-radius-sm: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   THEME VARIABLES
+   -------------------------------------------------------------------------- */
+
+/* 1. DARK GLASS THEME (Default) */
+.theme-dark-glass {
+    --bg-gradient: radial-gradient(circle at 50% 50%, #1a102f 0%, #0a0514 100%);
+    --blob-1-color: rgba(98, 0, 234, 0.25);
+    --blob-2-color: rgba(0, 229, 255, 0.2);
+    --blob-3-color: rgba(245, 0, 87, 0.15);
+    
+    --card-bg: rgba(18, 11, 32, 0.55);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-glow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(98, 0, 234, 0.15);
+    
+    --display-bg: rgba(7, 4, 15, 0.6);
+    --display-border: rgba(255, 255, 255, 0.04);
+    --display-glow-color: rgba(98, 0, 234, 0.3);
+    --display-text-history: rgba(162, 145, 185, 0.7);
+    --display-text-current: #ffffff;
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.04);
+    --btn-num-hover: rgba(255, 255, 255, 0.08);
+    --btn-num-text: #e0d5f5;
+    
+    --btn-action-bg: rgba(255, 255, 255, 0.08);
+    --btn-action-hover: rgba(255, 255, 255, 0.14);
+    --btn-action-text: #00e5ff;
+    
+    --btn-operator-bg: rgba(98, 0, 234, 0.25);
+    --btn-operator-hover: rgba(98, 0, 234, 0.4);
+    --btn-operator-text: #ffffff;
+    --btn-operator-border: rgba(98, 0, 234, 0.4);
+    
+    --btn-equals-bg: linear-gradient(135deg, #6200ea 0%, #d500f9 100%);
+    --btn-equals-hover: linear-gradient(135deg, #7c4dff 0%, #e040fb 100%);
+    --btn-equals-text: #ffffff;
+    --btn-equals-glow: 0 0 15px rgba(98, 0, 234, 0.5);
+
+    --header-text: #ffffff;
+    --footer-text: rgba(162, 145, 185, 0.6);
+}
+
+/* 2. CYBERPUNK NEON THEME */
+.theme-cyberpunk {
+    --bg-gradient: linear-gradient(135deg, #050508 0%, #0d001a 100%);
+    --blob-1-color: rgba(0, 242, 254, 0.15);
+    --blob-2-color: rgba(255, 0, 127, 0.15);
+    --blob-3-color: rgba(255, 234, 0, 0.08);
+    
+    --card-bg: rgba(10, 5, 20, 0.85);
+    --card-border: #ff007f;
+    --card-glow: 0 0 25px rgba(255, 0, 127, 0.2), inset 0 0 10px rgba(0, 242, 254, 0.1);
+    
+    --display-bg: #000000;
+    --display-border: #00f2fe;
+    --display-glow-color: rgba(0, 242, 254, 0.2);
+    --display-text-history: #ffe600;
+    --display-text-current: #00f2fe;
+    
+    --btn-num-bg: rgba(0, 0, 0, 0.5);
+    --btn-num-hover: rgba(0, 242, 254, 0.15);
+    --btn-num-text: #ffffff;
+    
+    --btn-action-bg: rgba(255, 234, 0, 0.05);
+    --btn-action-hover: rgba(255, 234, 0, 0.2);
+    --btn-action-text: #ffe600;
+    
+    --btn-operator-bg: rgba(0, 242, 254, 0.05);
+    --btn-operator-hover: rgba(0, 242, 254, 0.2);
+    --btn-operator-text: #00f2fe;
+    --btn-operator-border: #00f2fe;
+    
+    --btn-equals-bg: #ff007f;
+    --btn-equals-hover: #ff3399;
+    --btn-equals-text: #ffffff;
+    --btn-equals-glow: 0 0 20px rgba(255, 0, 127, 0.6);
+
+    --header-text: #ff007f;
+    --footer-text: #00f2fe;
+}
+
+/* 3. SAKURA BREEZE THEME */
+.theme-sakura {
+    --bg-gradient: radial-gradient(circle at 50% 50%, #fff0f5 0%, #ffd1dc 100%);
+    --blob-1-color: rgba(255, 182, 193, 0.6);
+    --blob-2-color: rgba(255, 240, 245, 0.5);
+    --blob-3-color: rgba(255, 105, 180, 0.25);
+    
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --card-border: rgba(255, 105, 180, 0.25);
+    --card-glow: 0 20px 40px rgba(255, 105, 180, 0.1), 0 0 25px rgba(255, 255, 255, 0.5);
+    
+    --display-bg: rgba(255, 255, 255, 0.7);
+    --display-border: rgba(255, 105, 180, 0.15);
+    --display-glow-color: rgba(255, 182, 193, 0.2);
+    --display-text-history: #9e7a87;
+    --display-text-current: #d03d6d;
+    
+    --btn-num-bg: rgba(255, 255, 255, 0.6);
+    --btn-num-hover: rgba(255, 105, 180, 0.1);
+    --btn-num-text: #6b4c57;
+    
+    --btn-action-bg: rgba(255, 182, 193, 0.3);
+    --btn-action-hover: rgba(255, 182, 193, 0.5);
+    --btn-action-text: #b52a5c;
+    
+    --btn-operator-bg: rgba(255, 105, 180, 0.15);
+    --btn-operator-hover: rgba(255, 105, 180, 0.25);
+    --btn-operator-text: #b52a5c;
+    --btn-operator-border: rgba(255, 105, 180, 0.2);
+    
+    --btn-equals-bg: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    --btn-equals-hover: linear-gradient(135deg, #ff85c2 0%, #ff3399 100%);
+    --btn-equals-text: #ffffff;
+    --btn-equals-glow: 0 4px 12px rgba(255, 105, 180, 0.4);
+
+    --header-text: #d03d6d;
+    --footer-text: #9e7a87;
+}
+
+/* --------------------------------------------------------------------------
+   BASE LAYOUT & BACKGROUND DECORATIONS
+   -------------------------------------------------------------------------- */
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    transition: background var(--transition-slow);
+}
+
+/* Ambient Moving Blobs */
+.background-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    mix-blend-mode: screen;
+    animation: float-blob 20s infinite alternate ease-in-out;
+    transition: background-color var(--transition-slow);
+}
+
+.blob-1 {
+    top: 15%;
+    left: 15%;
+    width: 300px;
+    height: 300px;
+    background-color: var(--blob-1-color);
+}
+
+.blob-2 {
+    bottom: 15%;
+    right: 15%;
+    width: 350px;
+    height: 350px;
+    background-color: var(--blob-2-color);
+    animation-delay: -5s;
+    animation-duration: 25s;
+}
+
+.blob-3 {
+    top: 50%;
+    left: 60%;
+    width: 250px;
+    height: 250px;
+    background-color: var(--blob-3-color);
+    animation-delay: -10s;
+    animation-duration: 15s;
+}
+
+@keyframes float-blob {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(5vw, 5vh) scale(1.1);
+    }
+    100% {
+        transform: translate(-3vw, 8vh) scale(0.9);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   APPLICATION CONTAINER
+   -------------------------------------------------------------------------- */
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   APP HEADER
+   -------------------------------------------------------------------------- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+    color: var(--header-text);
+    transition: color var(--transition-slow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.controls-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Sound Button Control */
+.icon-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-sm);
+    color: inherit;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.icon-btn:active {
+    transform: translateY(0);
+}
+
+.icon.hidden {
+    display: none;
+}
+
+/* Theme Dropdown Control */
+.theme-control {
+    position: relative;
+}
+
+.theme-select-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.theme-select-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.theme-select-btn:active {
+    transform: translateY(0);
+}
+
+.theme-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 170px;
+    background: rgba(15, 10, 30, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    list-style: none;
+    padding: 6px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    animation: slide-down 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+    transform-origin: top right;
+}
+
+.theme-dropdown.hidden {
+    display: none;
+}
+
+@keyframes slide-down {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #e0d5f5;
+    font-weight: 500;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.theme-option:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.theme-option.active {
+    background: rgba(98, 0, 234, 0.25);
+    border: 1px solid rgba(98, 0, 234, 0.4);
+    color: #ffffff;
+}
+
+.color-preview {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.preview-dark-glass { background: linear-gradient(135deg, #6200ea, #00e5ff); }
+.preview-cyberpunk { background: linear-gradient(135deg, #ff007f, #00f2fe); }
+.preview-sakura { background: linear-gradient(135deg, #ff69b4, #fff0f5); }
+
+/* --------------------------------------------------------------------------
+   CALCULATOR CARD (Glassmorphism Base)
+   -------------------------------------------------------------------------- */
+.calculator-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-lg);
+    padding: 24px;
+    box-shadow: var(--card-glow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: background var(--transition-slow), border var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+/* --------------------------------------------------------------------------
+   CALCULATOR SCREEN DISPLAY
+   -------------------------------------------------------------------------- */
+.calculator-display {
+    background: var(--display-bg);
+    border: 1px solid var(--display-border);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    height: 120px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    transition: background var(--transition-slow), border var(--transition-slow);
+}
+
+/* Inner Display Glow */
+.display-glow {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: var(--display-glow-color);
+    filter: blur(40px);
+    pointer-events: none;
+    border-radius: 50%;
+    transition: background var(--transition-slow);
+}
+
+.display-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    z-index: 5;
+    gap: 6px;
+}
+
+/* History Expression Display */
+.calc-history {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--display-text-history);
+    min-height: 1.25rem;
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+}
+
+.calc-history::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+
+/* Primary Current Value Display */
+.calc-current {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--display-text-current);
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    letter-spacing: -1px;
+}
+
+.calc-current::-webkit-scrollbar {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   CALCULATOR BUTTONS GRID
+   -------------------------------------------------------------------------- */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Button Base Styles */
+.btn {
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 600;
+    height: 64px;
+    border: none;
+    outline: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Custom interactive borders using CSS pseudo elements */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* Micro-interactions & Tactile Animations */
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active, .btn.keyboard-active {
+    transform: scale(0.94) translateY(0);
+}
+
+/* Number Button Theme Rules */
+.btn-num {
+    background: var(--btn-num-bg);
+    color: var(--btn-num-text);
+}
+
+.btn-num:hover {
+    background: var(--btn-num-hover);
+}
+
+/* Action Button (AC, Backspace, %, ±) Theme Rules */
+.btn-action {
+    background: var(--btn-action-bg);
+    color: var(--btn-action-text);
+}
+
+.btn-action:hover {
+    background: var(--btn-action-hover);
+}
+
+/* Operator Button (+, -, *, /) Theme Rules */
+.btn-operator {
+    background: var(--btn-operator-bg);
+    color: var(--btn-operator-text);
+    border: 1px solid var(--btn-operator-border);
+}
+
+.btn-operator:hover {
+    background: var(--btn-operator-hover);
+}
+
+/* Equals Button Theme Rules */
+.btn-equals {
+    background: var(--btn-equals-bg);
+    color: var(--btn-equals-text);
+    grid-column: span 1; /* Traditional grid flow, but spans nicely */
+    font-size: 1.5rem;
+}
+
+.btn-equals:hover {
+    background: var(--btn-equals-hover);
+    box-shadow: var(--btn-equals-glow);
+}
+
+/* Specific overrides for symbols in Cyberpunk Theme */
+.theme-cyberpunk .btn {
+    border-radius: 4px;
+    border: 1px solid rgba(0, 242, 254, 0.25);
+}
+
+.theme-cyberpunk .btn::before {
+    display: none;
+}
+
+.theme-cyberpunk .btn:hover {
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.theme-cyberpunk .btn-equals:hover {
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER INFORMATION
+   -------------------------------------------------------------------------- */
+.app-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+.author-credits {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--footer-text);
+    letter-spacing: 0.5px;
+    transition: color var(--transition-slow);
+}
+
+.shortcuts-guide {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    max-width: 320px;
+    opacity: 0.75;
+}
+
+.guide-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--footer-text);
+    width: 100%;
+    text-align: center;
+    margin-bottom: 2px;
+}
+
+.key-badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--footer-text);
+    padding: 2px 6px;
+    transition: color var(--transition-slow), border-color var(--transition-slow);
+}
+
+/* Responsive Scaling Adjustments */
+@media (max-height: 700px) {
+    .app-container {
+        gap: 12px;
+    }
+    .calculator-card {
+        padding: 16px;
+        gap: 14px;
+    }
+    .calculator-display {
+        height: 100px;
+        padding: 14px;
+    }
+    .calc-current {
+        font-size: 1.85rem;
+    }
+    .btn {
+        height: 52px;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .app-container {
+        padding: 10px;
+    }
+    .calculator-card {
+        padding: 16px;
+        gap: 12px;
+    }
+    .btn {
+        height: 50px;
+        border-radius: var(--border-radius-md);
+    }
+    .calculator-grid {
+        gap: 8px;
+    }
+}
